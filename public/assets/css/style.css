@@ -1,0 +1,1703 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f0e1;
+  color: #514747;
+  line-height: 1.6;
+  padding: 0;
+  margin: 0;
+}
+
+h1 {
+  color: #bd858c;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  color: #bd858c;
+  margin: 30px 0 15px;
+}
+
+h3 {
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 15px;
+}
+
+a {
+  color: #bd858c;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* FORMULAIRE D'AJOUT D'INVITÉ */
+.invite-form {
+  background-color: #fffdfb;
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 40px;
+  border: 1px solid #eee7e3;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(50, 35, 30, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.invite-form label {
+  margin-top: 12px;
+  margin-bottom: 2px;
+  color: #625957;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+.invite-form input,
+.invite-form select {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #eae2de;
+  border-radius: 6px;
+  background-color: #faf8f6;
+  color: #403936;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.invite-form input:focus,
+.invite-form select:focus {
+  outline: none;
+  border-color: #bd858c;
+  background-color: #fff;
+}
+.invite-form button {
+  align-self: flex-start;
+  margin-top: 22px;
+  padding: 13px 25px;
+  border-radius: 6px;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+.invitation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+/* ==================================
+FENÊTRES MODALES - INVITATIONS
+================================== */
+.modal-overlay {
+  display: none !important;
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 25, 30, 0.55);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex !important;
+}
+
+.modal-content {
+  position: relative;
+  background: #fffdfb;
+  width: 100%;
+  max-width: 440px;
+  padding: 35px 28px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  animation: apparitionModal 0.25s ease;
+}
+.modal-content h2 {
+  color: #bd858c;
+  margin-bottom: 18px;
+}
+.modal-content p {
+  line-height: 1.7;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #bd858c;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+.modal-actions .btn,
+.modal-actions .btn-secondary {
+  padding: 12px 20px;
+  border-radius: 9px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.modal-actions-vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.btn-secondary {
+  background: #eee5e3;
+  color: #65575a;
+  border: none;
+}
+
+.modal-info {
+  color: #bd858c;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+@keyframes apparitionModal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* CARTES INVITÉS */
+/* CARTES INVITÉS */
+.invite-card {
+  background: #fffdfb;
+  border: 1px solid rgba(84, 26, 44, 0.1);
+  border-radius: 14px;
+  padding: 26px;
+  margin: 20px 0;
+  box-shadow: 0 5px 20px rgba(84, 26, 44, 0.04);
+}
+.invite-card p {
+  margin: 10px 0;
+  color: #77706c;
+  font-size: 14px;
+}
+
+.invite-card-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.invite-card-entete h3 {
+  margin: 0;
+  color: #541a2c;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.invite-statut {
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  background: #f5eee9;
+  color: #8d7770;
+}
+
+.statut-present {
+  background: #e7f2e8;
+  color: #47764d;
+}
+
+.statut-absent {
+  background: #f8e6e5;
+  color: #a34f4b;
+}
+
+.invite-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.invite-actions form {
+  margin: 0;
+}
+
+.invite-modifier,
+.invite-supprimer {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.invite-modifier {
+  background: #f3e5e5;
+  color: #541a2c;
+}
+.invite-modifier:hover {
+  background: #ead4d5;
+}
+
+.invite-supprimer {
+  background: transparent;
+  border: 1px solid #d9b8b8;
+  color: #a65e5e;
+}
+.invite-supprimer:hover {
+  background: #f8e6e5;
+}
+
+/* FORMULAIRE DE MODIFICATION D'EVENEMENT */
+.evenement-form {
+  max-width: 650px;
+  margin: 35px 0;
+  padding: 40px;
+  background-color: #fffdfb;
+  border: 1px solid #eee7e3;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(50, 35, 30, 0.035);
+}
+.evenement-form div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.evenement-form label {
+  color: #625957;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+.evenement-form input,
+.evenement-form select {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #eae2de;
+  border-radius: 6px;
+  background-color: #faf8f6;
+  color: #403936;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.evenement-form input:focus,
+.evenement-form select:focus {
+  outline: none;
+  border-color: #bd858c;
+  background-color: #fff;
+}
+.evenement-form button {
+  margin-top: 15px;
+  padding: 14px 25px;
+  border-radius: 6px;
+}
+
+/* MODIFICATION D'UN INVITÉ */
+.invite-edit-page h1 {
+  color: #541a2c;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.invite-edit-event {
+  color: #77706c;
+  margin-bottom: 30px;
+}
+.invite-edit-event strong {
+  color: #541a2c;
+}
+
+.invite-edit-form {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fffdfb;
+  border: 1px solid #eee5e2;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(50, 35, 30, 0.035);
+}
+.invite-edit-form label {
+  margin-top: 12px;
+  color: #625957;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+.invite-edit-form input,
+.invite-edit-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  border: 1px solid #eae2de;
+  border-radius: 7px;
+  background: #faf8f6;
+  color: #403936;
+  font: inherit;
+}
+.invite-edit-form button {
+  align-self: flex-start;
+  margin-top: 22px;
+}
+
+.invite-edit-back {
+  display: inline-block;
+  color: #541a2c;
+  text-decoration: none;
+  font-size: 14px;
+}
+.invite-edit-back:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .invite-edit-form {
+    padding: 25px 20px;
+  }
+  .invite-edit-form button {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .evenement-form {
+    padding: 25px 20px;
+    margin: 25px 0;
+  }
+}
+/* Adaptation mobile */
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 30px 20px;
+  }
+  .modal-actions {
+    flex-direction: column;
+  }
+  .modal-actions .btn,
+  .modal-actions .btn-secondary {
+    width: 100%;
+  }
+}
+.modal-info {
+  display: none;
+}
+
+/* ADAPTATION MOBILE */
+@media (max-width: 600px) {
+  .invite-form {
+    padding: 25px 20px;
+    margin: 25px auto;
+  }
+  .invite-form button {
+    width: 100%;
+  }
+}
+button {
+  background-color: #bd858c;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background-color: #a96e77;
+}
+
+/* ==============================
+   TABLEAU DE BORD
+============================== */
+.dashboard-layout {
+  display: flex;
+  min-height: calc(100vh - 90px);
+  background-color: #f8f6f3;
+}
+
+/* SIDEBAR */
+.dashboard-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 45px 25px;
+  background-color: #fff;
+  border-right: 1px solid #eee8e4;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.sidebar-titre {
+  color: #b98287;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+.sidebar-lien,
+.sidebar-projet,
+.sidebar-deconnexion {
+  display: block;
+  color: #514a47;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: 0.2s ease;
+}
+
+.sidebar-lien:hover,
+.sidebar-projet:hover {
+  background-color: #f8eeee;
+  color: #b98287;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-creer {
+  display: block;
+  padding: 14px;
+  border-radius: 9px;
+  background-color: #b98287;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.sidebar-creer:hover {
+  background-color: #a56e74;
+}
+
+.sidebar-deconnexion {
+  margin-top: auto;
+  color: #a56e74;
+}
+
+.sidebar-vide {
+  color: #999;
+  font-size: 13px;
+}
+
+/* CONTENU PRINCIPAL */
+.dashboard-contenu {
+  flex: 1;
+  min-width: 0;
+  padding: 55px 6%;
+}
+
+.dashboard-surtitre {
+  color: #b98287;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 15px;
+}
+
+.dashboard-bienvenue {
+  margin-bottom: 65px;
+}
+
+.dashboard-bienvenue h1 {
+  color: #342d2a;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.dashboard-bienvenue > p:not(.dashboard-surtitre) {
+  color: #77706c;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.dashboard-bouton {
+  display: inline-block;
+  padding: 13px 22px;
+  background-color: #b98287;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.dashboard-bouton:hover {
+  background-color: #a56e74;
+}
+
+/* MES PROJETS */
+.dashboard-projets {
+  margin-bottom: 70px;
+}
+
+.dashboard-section-titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.dashboard-section-titre h2 {
+  color: #342d2a;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.dashboard-section-titre > span {
+  color: #89817c;
+  font-size: 13px;
+}
+
+.dashboard-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+/* CARTES ÉVÉNEMENTS */
+.dashboard-carte {
+  overflow: hidden;
+  background-color: white;
+  border: 1px solid #eee8e4;
+  border-radius: 13px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard-carte:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(70, 50, 40, 0.08);
+}
+
+/* MINI MOODBOARD */
+.dashboard-carte-visuel {
+  min-height: 190px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  background: linear-gradient(135deg, #f3e8e3, #eadbd5);
+}
+
+.dashboard-type {
+  align-self: flex-start;
+  padding: 6px 12px;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #76585a;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.mini-moodboard {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mini-moodboard-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mini-emoji {
+  color: #b98287;
+  font-size: 22px;
+}
+
+.mini-ambiance {
+  color: #76585a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mini-moodboard-bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.mini-couleurs {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.pastille-couleur {
+  display: block;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.mini-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #685956;
+  font-size: 10px;
+  text-align: right;
+}
+
+.mini-details span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+
+/* INFORMATIONS DE LA CARTE */
+.dashboard-carte-infos {
+  padding: 23px;
+}
+
+.dashboard-carte-infos h3 {
+  color: #342d2a;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.dashboard-carte-infos > p {
+  color: #77706c;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.dashboard-carte-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.dashboard-carte-actions a {
+  color: #a96f76;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboard-carte-actions a:hover {
+  text-decoration: underline;
+}
+
+/* AUCUN PROJET */
+.dashboard-vide {
+  padding: 45px 25px;
+  text-align: center;
+  background-color: white;
+  border: 1px solid #eee8e4;
+  border-radius: 13px;
+}
+
+.dashboard-vide h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: #342d2a;
+}
+
+.dashboard-vide p {
+  color: #77706c;
+  margin: 15px 0 25px;
+}
+
+/* GESTION DU COMPTE */
+.dashboard-compte {
+  padding-top: 30px;
+  border-top: 1px solid #e9e1dc;
+}
+
+.dashboard-compte h2 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: #514a47;
+}
+
+.dashboard-compte p {
+  color: #89817c;
+  font-size: 13px;
+}
+
+.dashboard .dashboard-bouton,
+.dashboard .invite-form button {
+  background-color: #541a2c;
+  color: #fff;
+}
+
+/* ========================================
+   HARMONISATION MY EVENT
+======================================== */
+.dashboard-layout {
+  background: #f7f0e1;
+}
+
+.dashboard-sidebar {
+  background: #f7f0e1;
+  border-right: 1px solid rgba(84, 26, 44, 0.12);
+}
+.dashboard-sidebar .sidebar-titre {
+  color: #541a2c;
+}
+.dashboard-sidebar .sidebar-lien,
+.dashboard-sidebar .sidebar-projet {
+  color: #332b29;
+}
+.dashboard-sidebar .sidebar-lien:hover,
+.dashboard-sidebar .sidebar-projet:hover {
+  color: #541a2c;
+}
+.dashboard-sidebar .sidebar-creer {
+  background: #541a2c;
+  color: #ffffff;
+}
+.dashboard-sidebar .sidebar-creer:hover {
+  background: #713044;
+}
+
+.dashboard-contenu {
+  background: #f7f0e1;
+}
+
+.dashboard {
+  background: #f7f0e1;
+}
+
+.dashboard-carte,
+.dashboard-carte-visuel {
+  border-color: rgba(84, 26, 44, 0.1);
+}
+
+.dashboard button,
+.dashboard a.btn-principal {
+  background-color: #541a2c;
+  color: #ffffff;
+}
+
+/* PAGE GESTION DES INVITÉS */
+.dashboard-invites h1 {
+  color: #342d2a;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+.dashboard-invites .invite-evenement-nom {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #f2e2df;
+  color: #541a2c;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dashboard-invites .invite-description {
+  color: #77706c;
+  font-size: 14px;
+  margin: 16px 0 35px;
+}
+.dashboard-invites .invite-section-titre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #342d2a;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  margin: 35px 0 20px;
+}
+.dashboard-invites .invite-compteur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #f2e2df;
+  color: #541a2c;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+  .dashboard-sidebar {
+    width: 100%;
+    padding: 20px;
+    border-right: none;
+    border-bottom: 1px solid #eee8e4;
+  }
+  .sidebar-deconnexion {
+    margin-top: 0;
+  }
+  .dashboard-contenu {
+    padding: 35px 20px;
+  }
+  .dashboard-bienvenue {
+    margin-bottom: 40px;
+  }
+  .dashboard-section-titre {
+    align-items: start;
+    gap: 10px;
+    flex-direction: column;
+  }
+}
+body:has(.site-navbar) {
+  background: #f7f0e1;
+  color: #332b29;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  min-height: 85px;
+  padding: 0 7%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(247, 240, 225, 0.96);
+  border-bottom: 1px solid rgba(84, 26, 44, 0.1);
+  backdrop-filter: blur(12px);
+}
+.site-navbar .site-logo {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: -1px;
+  text-decoration: none;
+  color: #541a2c;
+}
+.site-navbar .site-nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+.site-navbar .site-nav a {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  color: #332b29;
+  transition: color 0.3s;
+}
+.site-navbar .site-nav a:hover {
+  color: #541a2c;
+}
+.site-navbar .site-nav .nav-compte {
+  border: 1px solid #541a2c;
+  padding: 13px 22px;
+}
+.site-navbar .site-nav .nav-compte:hover {
+  background: #541a2c;
+  color: #ffffff;
+}
+.site-navbar .site-nav .nav-inscription {
+  background: #541a2c;
+  color: #ffffff;
+  padding: 14px 22px;
+}
+.site-navbar .site-nav .nav-inscription:hover {
+  background: #713044;
+  color: #ffffff;
+}
+
+.accueil-hero {
+  min-height: 780px;
+  width: 100%;
+  margin: 0;
+  padding: 100px 8%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #541a2c;
+  background: linear-gradient(180deg, #f7f0e1 0%, #f2e2df 55%, #ebd5d4 82%, #f7f0e1 100%);
+}
+.accueil-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #541a2c;
+  margin-bottom: 25px;
+}
+
+.surtitre {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  color: #541a2c;
+  text-transform: uppercase;
+}
+
+.btn-principal {
+  display: inline-block;
+  background: #541a2c;
+  color: #ffffff !important;
+  padding: 17px 29px;
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.btn-principal:hover {
+  background: #713044;
+}
+
+.section-evenements,
+.section-communaute {
+  padding: 100px 7%;
+}
+
+.section-titre {
+  margin-bottom: 35px;
+}
+.section-titre h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: clamp(32px, 4vw, 49px);
+  color: #541a2c;
+  margin: 12px 0;
+}
+.section-titre p:not(.surtitre) {
+  color: #827773;
+  line-height: 1.8;
+}
+
+.form-recherche {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  max-width: 850px;
+  padding: 9px;
+  background: #ffffff;
+  border: 1px solid #e8ddcb;
+  margin-bottom: 45px;
+  border-radius: 8px;
+}
+.form-recherche input,
+.form-recherche select {
+  min-width: 0;
+  padding: 15px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #332b29;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+.form-recherche input {
+  flex: 1;
+}
+.form-recherche select {
+  cursor: pointer;
+  border-left: 1px solid #e8ddcb;
+}
+.form-recherche button {
+  border: none;
+  padding: 0 25px;
+  background: #541a2c;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.3s;
+  border-radius: 8px;
+}
+.form-recherche button:hover {
+  background: #713044;
+}
+
+.evenements-grid {
+  columns: 3;
+  column-gap: 22px;
+  width: 100%;
+}
+
+.evenement-card {
+  display: inline-flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 0 22px;
+  break-inside: avoid;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(84, 26, 44, 0.08);
+  border-radius: 16px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.evenement-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(84, 26, 44, 0.08);
+}
+.evenement-card:nth-child(5n+1) .evenement-image {
+  height: 330px;
+}
+.evenement-card:nth-child(5n+2) .evenement-image {
+  height: 190px;
+}
+.evenement-card:nth-child(5n+3) .evenement-image {
+  height: 250px;
+}
+.evenement-card:nth-child(5n+4) .evenement-image {
+  height: 220px;
+}
+.evenement-card:nth-child(5n+5) .evenement-image {
+  height: 290px;
+}
+
+.evenement-image {
+  position: relative;
+  flex-shrink: 0;
+  background: linear-gradient(145deg, #f2e2df 0%, #e8cfd0 55%, #f7f0e1 100%);
+}
+.evenement-image span {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: #f7f0e1;
+  color: #541a2c;
+  padding: 10px 14px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.evenement-infos {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+.evenement-infos h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1.25;
+  color: #541a2c;
+  margin: 12px 0;
+}
+.evenement-infos p {
+  color: #827773;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 5px 0;
+}
+.evenement-infos .evenement-date {
+  color: #541a2c;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.aucun-evenement {
+  padding: 40px;
+  text-align: center;
+  color: #827773;
+  background: #f2e2df;
+}
+
+@media (max-width: 900px) {
+  .evenements-grid {
+    columns: 2;
+  }
+}
+@media (max-width: 600px) {
+  .evenements-grid {
+    columns: 2;
+    column-gap: 12px;
+  }
+  .evenement-card {
+    margin-bottom: 12px;
+  }
+  .evenement-card:nth-child(5n+1) .evenement-image {
+    height: 210px;
+  }
+  .evenement-card:nth-child(5n+2) .evenement-image {
+    height: 140px;
+  }
+  .evenement-card:nth-child(5n+3) .evenement-image {
+    height: 180px;
+  }
+  .evenement-card:nth-child(5n+4) .evenement-image {
+    height: 155px;
+  }
+  .evenement-card:nth-child(5n+5) .evenement-image {
+    height: 190px;
+  }
+  .evenement-infos {
+    padding: 13px;
+  }
+  .evenement-infos h3 {
+    font-size: 18px;
+  }
+  .evenement-infos p {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .evenements-grid {
+    columns: 1;
+  }
+}
+.section-communaute {
+  background: #f2e2df;
+  text-align: center;
+  padding: 110px 20px;
+}
+.section-communaute h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: normal;
+  color: #541a2c;
+  max-width: 700px;
+  margin: 20px auto;
+}
+.section-communaute p:not(.surtitre) {
+  color: #827773;
+  line-height: 1.8;
+}
+
+.accueil-footer {
+  padding: 60px 7%;
+  background: #541a2c;
+  color: #ffffff;
+}
+.accueil-footer .logo {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  color: #ffffff;
+  text-decoration: none;
+}
+.accueil-footer p {
+  color: #e8d9d9;
+  font-size: 13px;
+}
+.accueil-footer .footer-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 30px 0;
+}
+.accueil-footer .footer-liens a {
+  color: #ffffff;
+  font-size: 12px;
+  text-decoration: none;
+}
+.accueil-footer .footer-liens a:hover {
+  color: #f2e2df;
+}
+.accueil-footer .copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .evenements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .evenement-card:first-child {
+    grid-column: span 2;
+  }
+  .site-navbar {
+    padding: 0 5%;
+  }
+  .site-navbar .site-nav {
+    gap: 18px;
+  }
+}
+@media (max-width: 600px) {
+  .site-navbar {
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .site-navbar .site-logo {
+    font-size: 26px;
+  }
+  .site-navbar .site-nav {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .site-navbar .site-nav a {
+    font-size: 9px;
+  }
+  .accueil-hero {
+    min-height: 620px;
+    padding: 75px 6%;
+  }
+  .accueil-hero h1 {
+    font-size: 39px;
+  }
+  .section-evenements {
+    padding: 65px 5%;
+  }
+  .section-titre h2 {
+    font-size: 34px;
+  }
+  .form-recherche {
+    flex-direction: column;
+    border-radius: 12px;
+  }
+  .form-recherche input,
+  .form-recherche select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #e8ddcb;
+  }
+  .form-recherche button {
+    padding: 16px;
+  }
+  .evenements-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 18px;
+  }
+  .evenement-card,
+  .evenement-card:first-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .evenement-card:first-child .evenement-image {
+    min-height: 240px;
+  }
+  .evenement-image {
+    min-height: 210px;
+  }
+  .evenement-infos {
+    padding: 22px;
+  }
+  .evenement-infos h3 {
+    font-size: 25px;
+  }
+  .section-communaute {
+    padding: 75px 7%;
+  }
+  .accueil-footer {
+    padding: 45px 7%;
+  }
+}
+/* Affichage des étapes du constructeur */
+.etape {
+  display: none;
+}
+
+.etape.active {
+  display: block;
+}
+
+/* Masquer les éléments qui portent l'attribut hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* Cartes sélectionnables */
+.carte-choix {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.carte-choix.selectionnee {
+  border: 2px solid #c78d91;
+  background-color: #fff0f0;
+}
+
+/* Grille des cartes */
+.cartes-choix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+/* Carte individuelle */
+.carte-choix {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 180px;
+  padding: 20px;
+  background: #fff;
+  border: 2px solid #eee5e2;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  text-align: center;
+}
+
+/* Masquer le bouton radio */
+.carte-choix input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* Illustration */
+.carte-emoji {
+  font-size: 48px;
+}
+
+/* Nom de la carte */
+.carte-titre {
+  font-size: 16px;
+  font-weight: 600;
+  color: #443b39;
+}
+
+/* Survol */
+.carte-choix:hover {
+  transform: translateY(-4px);
+  border-color: #c78d91;
+}
+
+/* Carte sélectionnée */
+.carte-choix.selectionnee {
+  border: 2px solid #c78d91;
+  background: #fff3f3;
+  box-shadow: 0 5px 18px rgba(199, 141, 145, 0.15);
+}
+
+/* Petit symbole de sélection */
+.carte-choix.selectionnee::after {
+  content: "✓";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c78d91;
+  color: white;
+  border-radius: 50%;
+}
+
+/* Palette de couleurs */
+.palette {
+  display: flex;
+  width: 100%;
+  height: 75px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.palette i {
+  flex: 1;
+}
+
+/* MOODBOARD FINAL */
+#moodboard {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 30px 20px;
+}
+
+#moodboard h2 {
+  text-align: center;
+  color: #c78d91;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+#moodboard > p {
+  text-align: center;
+  margin-bottom: 35px;
+  color: #777;
+}
+
+#moodboard-contenu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(180px, auto);
+  gap: 20px;
+  grid-auto-flow: dense;
+}
+
+.moodboard-carte {
+  background: #fff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.moodboard-carte:hover {
+  transform: translateY(-5px);
+}
+
+.moodboard-etiquette {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  color: #a77a70;
+  margin-bottom: 15px;
+}
+
+.moodboard-carte h3 {
+  color: #594944;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.moodboard-carte p {
+  color: #887b75;
+  font-size: 13px;
+  margin: 0;
+}
+
+.moodboard-visuel {
+  font-size: 55px;
+  text-align: center;
+  padding: 15px;
+}
+
+/* Tailles et couleurs des cartes */
+.carte-evenement {
+  grid-row: span 2;
+  background: #f6e5e3;
+}
+
+.carte-evenement .moodboard-visuel {
+  font-size: 85px;
+}
+
+.carte-ambiance {
+  background: #e9eee5;
+}
+
+.carte-couleur {
+  background: #fff8f1;
+}
+
+.carte-decoration {
+  background: #f4e9e9;
+  grid-row: span 2;
+}
+
+.carte-gateau {
+  background: #f8eee0;
+}
+
+.carte-budget {
+  background: #eee9e2;
+}
+
+/* Palette décorative */
+.palette-couleurs {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.palette-couleurs span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.palette-couleurs span:nth-child(1) {
+  background: #d8a5a5;
+}
+
+.palette-couleurs span:nth-child(2) {
+  background: #ead4c5;
+}
+
+.palette-couleurs span:nth-child(3) {
+  background: #a9b5a0;
+}
+
+.palette-couleurs span:nth-child(4) {
+  background: #f2e8dc;
+}
+
+.constructeur-container {
+  padding-top: 10px;
+}
+
+.progression {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 0 35px;
+  padding: 0;
+}
+
+#nom-etape {
+  display: block;
+  margin-bottom: 12px;
+  color: #e8c5c8;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.progression-barre {
+  width: 100%;
+  height: 4px;
+  background-color: #eaded9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progression-remplissage {
+  width: 14.28%;
+  height: 100%;
+  background-color: #e8c5c8;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+/* Champs de l'étape Budget */
+.champs-finaux {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+  margin-top: 25px;
+}
+.champs-finaux label {
+  font-weight: 600;
+  color: #443b39;
+}
+.champs-finaux input,
+.champs-finaux select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e5d6d3;
+  border-radius: 8px;
+}
+
+/* Navigation entre les étapes */
+.navigation-etapes {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* Champs de l'étape Budget */
+.champs-finaux {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+  margin-top: 25px;
+}
+.champs-finaux label {
+  font-weight: 600;
+  color: #443b39;
+}
+.champs-finaux input,
+.champs-finaux select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e5d6d3;
+  border-radius: 8px;
+}
+
+/* Navigation entre les étapes */
+.navigation-etapes {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  #moodboard-contenu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .moodboard-carte {
+    padding: 18px;
+  }
+  .moodboard-carte h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 450px) {
+  #moodboard-contenu {
+    grid-template-columns: 1fr;
+  }
+  .carte-evenement,
+  .carte-decoration {
+    grid-row: span 1;
+  }
+}
+/* Responsive */
+@media (max-width: 600px) {
+  .cartes-choix {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */

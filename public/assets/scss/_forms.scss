@@ -1,0 +1,422 @@
+/* FORMULAIRE D'AJOUT D'INVITÉ */
+
+.invite-form {
+  background-color: $blanc;
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 40px;
+  border: 1px solid #eee7e3;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(50, 35, 30, 0.035);
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  label {
+    margin-top: 12px;
+    margin-bottom: 2px;
+    color: #625957;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #eae2de;
+    border-radius: 6px;
+    background-color: #faf8f6;
+    color: #403936;
+    font-family: inherit;
+    font-size: 14px;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $rose-fonce;
+      background-color: #fff;
+    }
+  }
+
+  button {
+    align-self: flex-start;
+    margin-top: 22px;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+  }
+}
+.invitation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+/* ==================================
+FENÊTRES MODALES - INVITATIONS
+================================== */
+.modal-overlay {
+  display: none !important;
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 25, 30, 0.55);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex !important;
+}
+
+.modal-content {
+  position: relative;
+  background: $blanc;
+  width: 100%;
+  max-width: 440px;
+  padding: 35px 28px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  animation: apparitionModal 0.25s ease;
+
+  h2 {
+    color: $rose-fonce;
+    margin-bottom: 18px;
+  }
+
+  p {
+    line-height: 1.7;
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: $rose-fonce;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+
+  .btn,
+  .btn-secondary {
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+  }
+}
+
+.modal-actions-vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.btn-secondary {
+  background: #eee5e3;
+  color: #65575a;
+  border: none;
+}
+
+.modal-info {
+  color: $rose-fonce;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+@keyframes apparitionModal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CARTES INVITÉS */
+/* CARTES INVITÉS */
+
+.invite-card {
+  background: #fffdfb;
+  border: 1px solid rgba(84, 26, 44, 0.1);
+  border-radius: 14px;
+  padding: 26px;
+  margin: 20px 0;
+  box-shadow: 0 5px 20px rgba(84, 26, 44, 0.04);
+
+  p {
+    margin: 10px 0;
+    color: #77706c;
+    font-size: 14px;
+  }
+}
+
+.invite-card-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+
+  h3 {
+    margin: 0;
+    color: #541a2c;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+  }
+}
+
+.invite-statut {
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  background: #f5eee9;
+  color: #8d7770;
+}
+
+.statut-present {
+  background: #e7f2e8;
+  color: #47764d;
+}
+
+.statut-absent {
+  background: #f8e6e5;
+  color: #a34f4b;
+}
+
+.invite-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+
+  form {
+    margin: 0;
+  }
+}
+
+.invite-modifier,
+.invite-supprimer {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.invite-modifier {
+  background: #f3e5e5;
+  color: #541a2c;
+
+  &:hover {
+    background: #ead4d5;
+  }
+}
+
+.invite-supprimer {
+  background: transparent;
+  border: 1px solid #d9b8b8;
+  color: #a65e5e;
+
+  &:hover {
+    background: #f8e6e5;
+  }
+}
+
+/* FORMULAIRE DE MODIFICATION D'EVENEMENT */
+
+.evenement-form {
+  max-width: 650px;
+  margin: 35px 0;
+  padding: 40px;
+  background-color: $blanc;
+  border: 1px solid #eee7e3;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(50, 35, 30, 0.035);
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  label {
+    color: #625957;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #eae2de;
+    border-radius: 6px;
+    background-color: #faf8f6;
+    color: #403936;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: $rose-fonce;
+      background-color: #fff;
+    }
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 14px 25px;
+    border-radius: 6px;
+  }
+}
+
+/* MODIFICATION D'UN INVITÉ */
+
+.invite-edit-page {
+  h1 {
+    color: #541a2c;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: normal;
+    margin-bottom: 20px;
+  }
+}
+
+.invite-edit-event {
+  color: #77706c;
+  margin-bottom: 30px;
+
+  strong {
+    color: #541a2c;
+  }
+}
+
+.invite-edit-form {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fffdfb;
+  border: 1px solid #eee5e2;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(50, 35, 30, 0.035);
+
+  label {
+    margin-top: 12px;
+    color: #625957;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+
+  input,
+  select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #eae2de;
+    border-radius: 7px;
+    background: #faf8f6;
+    color: #403936;
+    font: inherit;
+  }
+
+  button {
+    align-self: flex-start;
+    margin-top: 22px;
+  }
+}
+
+.invite-edit-back {
+  display: inline-block;
+  color: #541a2c;
+  text-decoration: none;
+  font-size: 14px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 600px) {
+  .invite-edit-form {
+    padding: 25px 20px;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .evenement-form {
+    padding: 25px 20px;
+    margin: 25px 0;
+  }
+}
+
+/* Adaptation mobile */
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 30px 20px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+
+    .btn,
+    .btn-secondary {
+      width: 100%;
+    }
+  }
+}
+.modal-info {
+  display: none;
+}
+
+/* ADAPTATION MOBILE */
+@media (max-width: 600px) {
+  .invite-form {
+    padding: 25px 20px;
+    margin: 25px auto;
+
+    button {
+      width: 100%;
+    }
+  }
+}

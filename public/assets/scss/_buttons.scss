@@ -1,0 +1,14 @@
+button {
+  background-color: $rose-fonce;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    background-color: #a96e77;
+  }
+}

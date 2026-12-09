@@ -1,0 +1,376 @@
+/* Affichage des étapes du constructeur */
+
+.etape {
+  display: none;
+}
+
+.etape.active {
+  display: block;
+}
+
+/* Masquer les éléments qui portent l'attribut hidden */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Cartes sélectionnables */
+
+.carte-choix {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.carte-choix.selectionnee {
+  border: 2px solid #c78d91;
+  background-color: #fff0f0;
+}
+
+/* Grille des cartes */
+.cartes-choix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+/* Carte individuelle */
+.carte-choix {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 180px;
+  padding: 20px;
+  background: #fff;
+  border: 2px solid #eee5e2;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  text-align: center;
+}
+
+/* Masquer le bouton radio */
+.carte-choix input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* Illustration */
+.carte-emoji {
+  font-size: 48px;
+}
+
+/* Nom de la carte */
+.carte-titre {
+  font-size: 16px;
+  font-weight: 600;
+  color: #443b39;
+}
+
+/* Survol */
+.carte-choix:hover {
+  transform: translateY(-4px);
+  border-color: #c78d91;
+}
+
+/* Carte sélectionnée */
+.carte-choix.selectionnee {
+  border: 2px solid #c78d91;
+  background: #fff3f3;
+  box-shadow: 0 5px 18px rgba(199, 141, 145, 0.15);
+}
+
+/* Petit symbole de sélection */
+.carte-choix.selectionnee::after {
+  content: "✓";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c78d91;
+  color: white;
+  border-radius: 50%;
+}
+
+/* Palette de couleurs */
+.palette {
+  display: flex;
+  width: 100%;
+  height: 75px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.palette i {
+  flex: 1;
+}
+
+/* MOODBOARD FINAL */
+
+#moodboard {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 30px 20px;
+}
+
+#moodboard h2 {
+  text-align: center;
+  color: #c78d91;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+#moodboard > p {
+  text-align: center;
+  margin-bottom: 35px;
+  color: #777;
+}
+
+#moodboard-contenu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(180px, auto);
+  gap: 20px;
+  grid-auto-flow: dense;
+}
+
+.moodboard-carte {
+  background: #fff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.moodboard-carte:hover {
+  transform: translateY(-5px);
+}
+
+.moodboard-etiquette {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  color: #a77a70;
+  margin-bottom: 15px;
+}
+
+.moodboard-carte h3 {
+  color: #594944;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.moodboard-carte p {
+  color: #887b75;
+  font-size: 13px;
+  margin: 0;
+}
+
+.moodboard-visuel {
+  font-size: 55px;
+  text-align: center;
+  padding: 15px;
+}
+
+/* Tailles et couleurs des cartes */
+
+.carte-evenement {
+  grid-row: span 2;
+  background: #f6e5e3;
+}
+
+.carte-evenement .moodboard-visuel {
+  font-size: 85px;
+}
+
+.carte-ambiance {
+  background: #e9eee5;
+}
+
+.carte-couleur {
+  background: #fff8f1;
+}
+
+.carte-decoration {
+  background: #f4e9e9;
+  grid-row: span 2;
+}
+
+.carte-gateau {
+  background: #f8eee0;
+}
+
+.carte-budget {
+  background: #eee9e2;
+}
+
+/* Palette décorative */
+
+.palette-couleurs {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.palette-couleurs span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.palette-couleurs span:nth-child(1) {
+  background: #d8a5a5;
+}
+
+.palette-couleurs span:nth-child(2) {
+  background: #ead4c5;
+}
+
+.palette-couleurs span:nth-child(3) {
+  background: #a9b5a0;
+}
+
+.palette-couleurs span:nth-child(4) {
+  background: #f2e8dc;
+}
+.constructeur-container {
+  padding-top: 10px;
+}
+
+.progression {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 0 35px;
+  padding: 0;
+}
+#nom-etape {
+  display: block;
+  margin-bottom: 12px;
+  color: $rose;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.progression-barre {
+  width: 100%;
+  height: 4px;
+  background-color: #eaded9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progression-remplissage {
+  width: 14.28%;
+  height: 100%;
+  background-color: $rose;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+/* Champs de l'étape Budget */
+
+.champs-finaux {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+  margin-top: 25px;
+
+  label {
+    font-weight: 600;
+    color: #443b39;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5d6d3;
+    border-radius: 8px;
+  }
+}
+
+/* Navigation entre les étapes */
+
+.navigation-etapes {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+/* Champs de l'étape Budget */
+
+.champs-finaux {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+  margin-top: 25px;
+
+  label {
+    font-weight: 600;
+    color: #443b39;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5d6d3;
+    border-radius: 8px;
+  }
+}
+
+/* Navigation entre les étapes */
+
+.navigation-etapes {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  #moodboard-contenu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .moodboard-carte {
+    padding: 18px;
+  }
+
+  .moodboard-carte h3 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 450px) {
+  #moodboard-contenu {
+    grid-template-columns: 1fr;
+  }
+
+  .carte-evenement,
+  .carte-decoration {
+    grid-row: span 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .cartes-choix {
+    grid-template-columns: 1fr;
+  }
+}
